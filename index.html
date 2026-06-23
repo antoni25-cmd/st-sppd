@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Surat Tugas & SPPD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Panel Form Input -->
+        <div class="form-panel no-print">
+            <div class="form-header">
+                <h1>Surat Tugas & SPPD</h1>
+                <p>Generator Surat Tugas, Perjalanan Dinas & Laporan</p>
+            </div>
+
+            <div class="form-section no-print">
+                <h2>Data Tersimpan</h2>
+                <div class="input-group" style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <button type="button" class="btn btn-primary" id="btnSaveData" style="flex: 1;">💾 Simpan</button>
+                    <button type="button" class="btn btn-secondary" id="btnSaveAsNew" style="flex: 1;">📄 Simpan Sbg Baru</button>
+                </div>
+                <div id="savedDataList" style="display: flex; flex-direction: column; gap: 8px; max-height: 200px; overflow-y: auto;">
+                    <!-- Items data tersimpan akan muncul di sini -->
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Pengaturan Tampilan</h2>
+                <div class="input-group">
+                    <label>Jenis Huruf (Font)</label>
+                    <select id="fontFamilySelect">
+                        <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                        <option value="Arial, Helvetica, sans-serif">Arial</option>
+                        <option value="'Calibri', sans-serif">Calibri</option>
+                        <option value="'Tahoma', Geneva, sans-serif">Tahoma</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Ukuran Huruf Utama (pt)</label>
+                    <input type="number" id="fontSizeInput" value="12" min="8" max="24">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>1. KOP Surat</h2>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="kopType" value="upload" checked> Upload Gambar KOP
+                    </label>
+                    <label>
+                        <input type="radio" name="kopType" value="manual"> Isi Manual
+                    </label>
+                </div>
+
+                <div id="kop-upload-section" class="input-group">
+                    <label>Unggah Gambar KOP</label>
+                    <input type="file" id="kopImageUpload" accept="image/*">
+                </div>
+
+                <div id="kop-manual-section" class="hidden">
+                    <div class="input-group">
+                        <label>Unggah Logo Sekolah</label>
+                        <input type="file" id="logoUpload" accept="image/*">
+                    </div>
+                    <div class="input-group">
+                        <label>Nama Instansi Atas</label>
+                        <input type="text" id="instansiAtas" value="PEMERINTAH KABUPATEN SAMBAS">
+                    </div>
+                    <div class="input-group">
+                        <label>Nama Instansi Bawah</label>
+                        <input type="text" id="instansiBawah" value="SEKOLAH MENENGAH PERTAMA NEGERI 3 TEKARANG">
+                    </div>
+                    <div class="input-group">
+                        <label>Alamat & Kontak</label>
+                        <textarea id="alamatSekolah" rows="3">Jalan Mitra Tani, Desa Sari Makmur, Kecamatan Tekarang,
+Kabupaten Sambas, Provinsi Kalimantan Barat Kode Pos 79454
+NPSN : 30107783 NSS : 201130112003 Email : smpnegeri3tekarang@gmail.com</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>2. Pejabat Berwenang</h2>
+                <div class="input-group">
+                    <label>Jabatan (Kuasa Pengguna Anggaran)</label>
+                    <input type="text" id="jabatanKepsek" value="Kepala Sekolah">
+                </div>
+                <div class="input-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="namaKepsek" value="SUNARTO, S.Pd. Mat.">
+                </div>
+                <div class="input-group">
+                    <label>NIP</label>
+                    <input type="text" id="nipKepsek" value="196708171991021004">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>3. Pegawai yang Ditugaskan</h2>
+                <div class="input-group">
+                    <label>Nama Pegawai</label>
+                    <input type="text" id="namaPegawai" value="SITI UTAMI, S.Pd.">
+                </div>
+                <div class="input-group">
+                    <label>NIP</label>
+                    <input type="text" id="nipPegawai" value="198410142010012019">
+                </div>
+                <div class="input-group">
+                    <label>Pangkat/Golongan</label>
+                    <input type="text" id="pangkatPegawai" value="Penata Tingkat I / IIId">
+                </div>
+                <div class="input-group">
+                    <label>Jabatan</label>
+                    <input type="text" id="jabatanPegawai" value="Guru Mapel">
+                </div>
+                <div class="input-group">
+                    <label>Tingkat (Menurut Peraturan)</label>
+                    <input type="text" id="tingkatPegawai" value="Golongan Keempat">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>4. Rincian Surat Tugas & SPPD</h2>
+                <div class="input-group">
+                    <label>Nomor Surat Tugas</label>
+                    <input type="text" id="noSuratTugas" value="000.1.2.3/042/SMPN.3/2026">
+                </div>
+                <div class="input-group">
+                    <label>Nomor SPPD</label>
+                    <input type="text" id="noSppd" value="014">
+                </div>
+                <div class="input-group">
+                    <label>Dasar Tugas</label>
+                    <textarea id="dasarTugas" rows="3">Undangan Kepala Dinas Pendidikan dan Kebudayaan Kabupaten Sambas Nomor 400.3.5.3/758/DISDIKBUD-C/2026 tentang Bimbingan Teknis Penentuan Tujuan Pembelajaran Minimal dan Penggunaan Media Digital pada Satuan Pendidikan Mata Pelajaran Bahasa Inggris Jenjang SMP Tahun 2026.</textarea>
+                </div>
+                <div class="input-group">
+                    <label>Untuk (Tujuan Detail Surat Tugas)</label>
+                    <textarea id="untukTugas" rows="3">Bimbingan Teknis Penentuan Tujuan Pembelajaran Minimal dan Penggunaan Media Digital pada Satuan Pendidikan Mata Pelajaran Bahasa Inggris Jenjang SMP Tahun 2026 selama 1 hari pada hari Rabu tanggal 24 Juni 2026 ke Hotel Pantura Jaya Sambas.</textarea>
+                </div>
+                <div class="input-group">
+                    <label>Maksud Perjalanan Dinas (Singkat)</label>
+                    <input type="text" id="maksudSppd" value="Bimbingan Teknis Penentuan Tujuan Pembelajaran Minimal">
+                </div>
+                <div class="input-group">
+                    <label>Alat Angkut</label>
+                    <input type="text" id="alatAngkut" value="Kendaraan Pribadi">
+                </div>
+                <div class="input-group">
+                    <label>Tempat Berangkat</label>
+                    <input type="text" id="tempatBerangkat" value="SMPN 3 Tekarang">
+                </div>
+                <div class="input-group">
+                    <label>Tempat Tujuan</label>
+                    <input type="text" id="tempatTujuan" value="Hotel Pantura Jaya Sambas">
+                </div>
+                <div class="input-group">
+                    <label>Lama Perjalanan (Hari)</label>
+                    <input type="text" id="lamaPerjalanan" value="1 Hari">
+                </div>
+                <div class="input-group">
+                    <label>Tanggal Berangkat</label>
+                    <input type="text" id="tglBerangkat" value="24 Juni 2026">
+                </div>
+                <div class="input-group">
+                    <label>Tanggal Harus Kembali</label>
+                    <input type="text" id="tglKembali" value="24 Juni 2026">
+                </div>
+                <div class="input-group">
+                    <label>Pembebanan Anggaran (SKPD)</label>
+                    <input type="text" id="anggaranSkpd" value="SMPN 3 Tekarang">
+                </div>
+                <div class="input-group">
+                    <label>Kode Rekening</label>
+                    <input type="text" id="kodeRekening" value="5.1.02.04.01.0003">
+                </div>
+                <div class="input-group">
+                    <label>Keterangan Lain-lain (SPPD)</label>
+                    <input type="text" id="keteranganLain" value="Terlampir">
+                </div>
+                
+                <div class="input-group" style="margin-top: 15px;">
+                    <label>Tempat Dikeluarkan Surat</label>
+                    <input type="text" id="tempatKeluar" value="Sari Makmur">
+                </div>
+                <div class="input-group">
+                    <label>Tanggal Dikeluarkan Surat</label>
+                    <input type="text" id="tglKeluar" value="22 Juni 2026">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>5. Pengikut (SPPD)</h2>
+                <div id="pengikutContainer">
+                    <!-- Dynamic Rows -->
+                </div>
+                <button type="button" class="btn btn-secondary" id="btnAddPengikut">+ Tambah Pengikut</button>
+            </div>
+
+            <div class="form-section">
+                <h2>6. Laporan Perjalanan Dinas</h2>
+                <div class="input-group">
+                    <label>Kesimpulan Laporan</label>
+                    <textarea id="kesimpulanLaporan" rows="2">Kegiatan bimbingan teknis berjalan dengan lancar dan materi dapat dipahami dengan baik.</textarea>
+                </div>
+                <div class="input-group">
+                    <label>Saran</label>
+                    <textarea id="saranLaporan" rows="2">Diharapkan ada tindak lanjut berupa penerapan media digital di kelas.</textarea>
+                </div>
+                <div class="input-group">
+                    <label>Tanggal Laporan Dibuat</label>
+                    <input type="text" id="tglLaporan" value="25 Juni 2026">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-primary" onclick="window.print()">Cetak Dokumen (F4)</button>
+            </div>
+        </div>
+
+        <!-- Panel Pratinjau (F4) -->
+        <div class="preview-panel">
+            
+            <!-- Halaman 1: Surat Tugas -->
+            <div class="page f4-paper" id="pageSuratTugas">
+                <div class="kop-surat"></div>
+                <div class="doc-body">
+                    <div class="doc-title-center">
+                        <span style="text-decoration: underline; font-weight: bold; font-size: 14pt;">SURAT TUGAS</span><br>
+                        Nomor <span id="prev-noSuratTugas"></span>
+                    </div>
+
+                    <table class="table-content-noborder" style="margin-top: 20px;">
+                        <tr>
+                            <td style="width: 100px;">Dasar</td>
+                            <td style="width: 15px;">:</td>
+                            <td id="prev-dasarTugas" style="text-align: justify;"></td>
+                        </tr>
+                    </table>
+
+                    <div class="doc-title-center" style="margin: 20px 0; font-weight: bold;">
+                        MEMERINTAHKAN
+                    </div>
+
+                    <table class="table-content-noborder">
+                        <tr>
+                            <td style="width: 100px;">Kepada</td>
+                            <td style="width: 15px;">:</td>
+                            <td style="width: 120px;">Nama</td>
+                            <td style="width: 15px;">:</td>
+                            <td id="prev-namaPegawai" style="font-weight: bold;"></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td>Pangkat/golongan</td>
+                            <td>:</td>
+                            <td id="prev-pangkatPegawai"></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td>NIP</td>
+                            <td>:</td>
+                            <td id="prev-nipPegawai"></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td>Jabatan</td>
+                            <td>:</td>
+                            <td id="prev-jabatanPegawai"></td>
+                        </tr>
+                    </table>
+
+                    <table class="table-content-noborder" style="margin-top: 20px;">
+                        <tr>
+                            <td style="width: 100px;">Untuk</td>
+                            <td style="width: 15px;">:</td>
+                            <td id="prev-untukTugas" style="text-align: justify;"></td>
+                        </tr>
+                    </table>
+
+                    <div class="ttd-area right-align" style="margin-top: 40px;">
+                        <table style="width: 300px; margin-left: auto;">
+                            <tr>
+                                <td colspan="2" id="prev-tempatTglKeluarST"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" id="prev-jabatanKepsekST"></td>
+                            </tr>
+                            <tr><td colspan="2" style="height: 70px;"></td></tr>
+                            <tr>
+                                <td colspan="2">
+                                    <span id="prev-namaKepsekST" style="font-weight: bold; text-decoration: underline;"></span><br>
+                                    NIP <span id="prev-nipKepsekST"></span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Halaman 2: SPPD -->
+            <div class="page f4-paper" id="pageSppd">
+                <div class="kop-surat"></div>
+                
+                <div class="doc-body">
+                    <div style="display: flex; justify-content: flex-end; margin-bottom: 15px;">
+                        <table class="table-content-noborder" style="width: 300px;">
+                            <tr>
+                                <td style="width: 100px;">Lembaran ke</td>
+                                <td style="width: 10px;">:</td>
+                                <td>2</td>
+                            </tr>
+                            <tr>
+                                <td>Kode Nomor</td>
+                                <td>:</td>
+                                <td>000.1.2.3.</td>
+                            </tr>
+                            <tr>
+                                <td>Nomor</td>
+                                <td>:</td>
+                                <td id="prev-noSppd"></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="doc-title-center" style="margin-bottom: 20px;">
+                        <span style="font-weight: bold; font-size: 14pt;">SURAT PERJALANAN DINAS</span>
+                    </div>
+
+                    <table class="table-sppd">
+                        <tr>
+                            <td style="width: 30px; text-align: center;">1</td>
+                            <td style="width: 250px;">Kuasa Pengguna Anggaran</td>
+                            <td id="prev-namaKepsekSPPD" style="text-transform: uppercase;"></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;" rowspan="2">2</td>
+                            <td>Nama</td>
+                            <td id="prev-namaPegawaiSPPD" style="text-transform: uppercase;"></td>
+                        </tr>
+                        <tr>
+                            <td>NIP Pegawai yang Diperintah</td>
+                            <td id="prev-nipPegawaiSPPD"></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;" rowspan="3">3</td>
+                            <td>a. Pangkat dan Golongan</td>
+                            <td>a. <span id="prev-pangkatPegawaiSPPD"></span></td>
+                        </tr>
+                        <tr>
+                            <td>b. Jabatan</td>
+                            <td>b. <span id="prev-jabatanPegawaiSPPD"></span></td>
+                        </tr>
+                        <tr>
+                            <td>c. Tingkat Menurut Peraturan Perjalanan</td>
+                            <td>c. <span id="prev-tingkatPegawaiSPPD"></span></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;">4</td>
+                            <td>Maksud Perjalanan Dinas</td>
+                            <td id="prev-maksudSppd"></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;">5</td>
+                            <td>Alat Angkut yang Digunakan</td>
+                            <td id="prev-alatAngkut"></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;" rowspan="2">6</td>
+                            <td>a. Tempat Berangkat</td>
+                            <td>a. <span id="prev-tempatBerangkat"></span></td>
+                        </tr>
+                        <tr>
+                            <td>b. Tempat Tujuan</td>
+                            <td>b. <span id="prev-tempatTujuan"></span></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;" rowspan="3">7</td>
+                            <td>a. Lamanya Perjalanan Dinas</td>
+                            <td>a. <span id="prev-lamaPerjalanan"></span></td>
+                        </tr>
+                        <tr>
+                            <td>b. Tanggal Berangkat</td>
+                            <td>b. <span id="prev-tglBerangkat"></span></td>
+                        </tr>
+                        <tr>
+                            <td>c. Tanggal Harus Kembali</td>
+                            <td>c. <span id="prev-tglKembali"></span></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;">8</td>
+                            <td style="padding: 0;">
+                                <table class="table-inner" style="border: none; width: 100%; height: 100%;">
+                                    <tr>
+                                        <td style="border: none; border-bottom: 1px solid black; border-right: 1px solid black; padding: 4px;">Pengikut : Nama</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: none; border-right: 1px solid black; padding: 4px;" id="prev-pengikutNamaList">
+                                            1. <br>2. <br>3.
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                            <td style="padding: 0;">
+                                <table class="table-inner" style="border: none; width: 100%; height: 100%;">
+                                    <tr>
+                                        <td style="border: none; border-bottom: 1px solid black; border-right: 1px solid black; width: 40%; text-align: center;">Tanggal Lahir</td>
+                                        <td style="border: none; border-bottom: 1px solid black; text-align: center;">Keterangan</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: none; border-right: 1px solid black; padding: 4px;" id="prev-pengikutTglList">
+                                            1. <br>2. <br>3.
+                                        </td>
+                                        <td style="border: none; padding: 4px;" id="prev-pengikutKetList">
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;" rowspan="3">9</td>
+                            <td colspan="2">Pembebanan Anggaran</td>
+                        </tr>
+                        <tr>
+                            <td>a. SKPD</td>
+                            <td>a. <span id="prev-anggaranSkpd"></span></td>
+                        </tr>
+                        <tr>
+                            <td>b. Kode Rekening</td>
+                            <td>b. <span id="prev-kodeRekening"></span></td>
+                        </tr>
+                        <tr>
+                            <td style="text-align: center;">10</td>
+                            <td>Keterangan Lain-lain</td>
+                            <td id="prev-keteranganLain"></td>
+                        </tr>
+                    </table>
+
+                    <div class="ttd-area right-align" style="margin-top: 20px;">
+                        <table style="width: 300px; margin-left: auto;">
+                            <tr>
+                                <td style="width: 90px;">Dikeluarkan di</td>
+                                <td>: <span id="prev-tempatKeluarSPPD"></span></td>
+                            </tr>
+                            <tr>
+                                <td>Tanggal</td>
+                                <td>: <span id="prev-tglKeluarSPPD"></span></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" id="prev-jabatanKepsekSPPD2"></td>
+                            </tr>
+                            <tr><td colspan="2" style="height: 60px;"></td></tr>
+                            <tr>
+                                <td colspan="2">
+                                    <span id="prev-namaKepsekSPPD2" style="font-weight: bold; text-decoration: underline;"></span><br>
+                                    NIP <span id="prev-nipKepsekSPPD2"></span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Halaman 3: Laporan Perjalanan Dinas -->
+            <div class="page f4-paper" id="pageLaporan">
+                <div class="kop-surat"></div>
+                <div class="doc-body">
+                    <div class="doc-title-center" style="margin-bottom: 30px;">
+                        <span style="text-decoration: underline; font-weight: bold; font-size: 14pt;">LAPORAN PERJALANAN DINAS</span>
+                    </div>
+
+                    <table class="table-content-noborder">
+                        <tr>
+                            <td style="width: 30px; font-weight: bold; vertical-align: top;">A</td>
+                            <td colspan="3" style="font-weight: bold;">PENDAHULUAN</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td style="width: 30px;">I.</td>
+                            <td style="width: 200px;">Dasar</td>
+                            <td style="width: 15px;">:</td>
+                            <td>Surat Tugas Nomor <span id="prev-noSuratTugasLaporan"></span></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>II.</td>
+                            <td colspan="3">Nama Pegawai yang ditugaskan</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td style="padding-left: 20px;">Nama</td>
+                            <td>:</td>
+                            <td id="prev-namaPegawaiLaporan" style="text-transform: uppercase;"></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td style="padding-left: 20px;">NIP</td>
+                            <td>:</td>
+                            <td id="prev-nipPegawaiLaporan"></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td style="padding-left: 20px;">Pangkat/ Golongan</td>
+                            <td>:</td>
+                            <td id="prev-pangkatPegawaiLaporan"></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td style="padding-left: 20px;">Jabatan</td>
+                            <td>:</td>
+                            <td id="prev-jabatanPegawaiLaporan"></td>
+                        </tr>
+                        <tr><td colspan="5" style="height: 10px;"></td></tr>
+                        <tr>
+                            <td></td>
+                            <td>III.</td>
+                            <td>Lama Penugasan</td>
+                            <td>:</td>
+                            <td id="prev-lamaPerjalananLaporan"></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>IV.</td>
+                            <td>Tujuan Penugasan</td>
+                            <td>:</td>
+                            <td id="prev-tempatTujuanLaporan"></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td>V.</td>
+                            <td style="vertical-align: top;">Maksud Penugasan</td>
+                            <td style="vertical-align: top;">:</td>
+                            <td id="prev-maksudSppdLaporan" style="text-align: justify; vertical-align: top;"></td>
+                        </tr>
+                    </table>
+
+                    <table class="table-content-noborder" style="margin-top: 30px;">
+                        <tr>
+                            <td style="width: 30px; font-weight: bold; vertical-align: top;">B</td>
+                            <td colspan="3" style="font-weight: bold;">RINGKASAN HASIL PERJALANAN</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td style="width: 30px; vertical-align: top;">1.</td>
+                            <td style="width: 200px; vertical-align: top;">Kesimpulan</td>
+                            <td style="width: 15px; vertical-align: top;">:</td>
+                            <td id="prev-kesimpulanLaporan" style="text-align: justify; vertical-align: top;"></td>
+                        </tr>
+                        <tr><td colspan="5" style="height: 10px;"></td></tr>
+                        <tr>
+                            <td></td>
+                            <td style="vertical-align: top;">2.</td>
+                            <td style="vertical-align: top;">Saran</td>
+                            <td style="vertical-align: top;">:</td>
+                            <td id="prev-saranLaporan" style="text-align: justify; vertical-align: top;"></td>
+                        </tr>
+                    </table>
+
+                    <div class="ttd-area left-align" style="margin-top: 40px; margin-left: 60px;">
+                        <table style="width: 400px;">
+                            <tr>
+                                <td id="prev-tempatTglLaporan"></td>
+                            </tr>
+                            <tr>
+                                <td>Yang membuat Laporan</td>
+                            </tr>
+                            <tr><td style="height: 70px;"></td></tr>
+                            <tr>
+                                <td>
+                                    <table style="width: 100%;">
+                                        <tr>
+                                            <td style="width: 20px; vertical-align: top;">1.</td>
+                                            <td>
+                                                <span id="prev-namaPegawaiLaporanTtd" style="text-transform: uppercase;"></span><br>
+                                                NIP <span id="prev-nipPegawaiLaporanTtd"></span>
+                                            </td>
+                                            <td style="vertical-align: bottom;">
+                                                ...................................
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

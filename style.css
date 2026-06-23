@@ -1,0 +1,350 @@
+:root {
+    --bg-color: #f3f4f6;
+    --panel-bg: rgba(255, 255, 255, 0.85);
+    --primary-color: #3b82f6;
+    --primary-hover: #2563eb;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --font-ui: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-ui);
+    background: linear-gradient(135deg, #dbeafe 0%, #f3f4f6 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Form Panel */
+.form-panel {
+    width: 480px;
+    background: var(--panel-bg);
+    backdrop-filter: blur(12px);
+    border-right: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.05);
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 10;
+}
+
+.form-header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: -0.5px;
+}
+
+.form-header p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.form-section {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    border: 1px solid #f3f4f6;
+}
+
+.form-section h2 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #374151;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #eff6ff;
+    padding-bottom: 8px;
+}
+
+.input-group {
+    margin-bottom: 14px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #4b5563;
+}
+
+.input-group input[type="text"],
+.input-group input[type="number"],
+.input-group select,
+.input-group textarea,
+.input-group input[type="file"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.input-group input[type="text"]:focus,
+.input-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.radio-group {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.btn {
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    font-family: var(--font-ui);
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+    width: 100%;
+    font-size: 16px;
+    padding: 14px;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-secondary {
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    width: 100%;
+}
+
+.btn-secondary:hover {
+    background: #e5e7eb;
+}
+
+.pengikut-row {
+    background: #f9fafb;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    border: 1px dashed #d1d5db;
+    position: relative;
+}
+
+.btn-remove {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #fee2e2;
+    color: #ef4444;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Preview Panel */
+.preview-panel {
+    flex: 1;
+    background: #e5e7eb;
+    overflow-y: auto;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+/* F4 Paper Styling */
+.f4-paper {
+    /* F4 size is approx 215mm x 330mm */
+    width: 215mm;
+    min-height: 330mm;
+    padding: 15mm;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    font-family: var(--print-font-family, 'Times New Roman', Times, serif);
+    color: black;
+    line-height: 1.2;
+    font-size: var(--print-font-size, 11pt);
+    position: relative;
+}
+
+/* KOP Surat */
+.kop-surat {
+    border-bottom: 3px solid black;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+    text-align: center;
+    position: relative;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kop-surat::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    right: 0;
+    border-bottom: 1px solid black;
+}
+
+.kop-image-uploaded {
+    max-width: 100%;
+    max-height: 120px;
+    object-fit: contain;
+}
+
+.kop-manual-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.kop-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    position: absolute;
+    left: 10px;
+}
+
+.kop-text {
+    flex: 1;
+    text-align: center;
+}
+
+.kop-instansi-atas {
+    font-size: 14pt;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.kop-instansi-bawah {
+    font-size: 16pt;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.kop-alamat {
+    font-size: 9pt;
+    white-space: pre-line;
+}
+
+/* Document Body */
+.doc-title-center {
+    text-align: center;
+}
+
+.table-content-noborder {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-content-noborder td {
+    vertical-align: top;
+    padding-bottom: 4px;
+}
+
+/* SPPD Table Specifics */
+.table-sppd {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+.table-sppd th, .table-sppd td {
+    border: 1px solid black;
+    padding: 4px;
+    vertical-align: top;
+}
+
+.table-sppd td {
+    padding-left: 6px;
+}
+
+.table-inner td {
+    padding: 2px 4px !important;
+}
+
+/* Print Styles */
+@media print {
+    @page {
+        size: 215mm 330mm;
+        margin: 0;
+    }
+    
+    body {
+        background: none;
+        -webkit-print-color-adjust: exact;
+    }
+    
+    .app-container {
+        display: block;
+        height: auto;
+        overflow: visible;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .preview-panel {
+        background: none;
+        padding: 0;
+        display: block;
+        overflow: visible;
+        gap: 0;
+    }
+
+    .f4-paper {
+        box-shadow: none;
+        margin: 0;
+        width: 100%;
+        min-height: 330mm;
+        page-break-after: always;
+        padding-top: 15mm;
+        padding-bottom: 15mm;
+        padding-left: 15mm;
+        padding-right: 15mm;
+    }
+
+    .f4-paper:last-child {
+        page-break-after: auto;
+    }
+}
